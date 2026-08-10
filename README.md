@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/Android-支持-6ddeae?style=flat-square" alt="Android supported" />
   <img src="https://img.shields.io/badge/离线运行-无需登录-8b9b96?style=flat-square" alt="Offline first" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-white?style=flat-square" alt="MIT License" /></a>
+  <a href="https://ifdian.net/a/hanhanha"><img src="https://img.shields.io/badge/爱发电-赞赏支持-946CE6?style=flat-square" alt="在爱发电赞赏支持" /></a>
 </p>
 
 <p align="center">
@@ -157,6 +158,16 @@ flutter build windows --release
 欢迎提交 Issue、功能建议和代码改进。提交代码前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 如果这个项目让漫长的工作日变得更有盼头，欢迎点一个 Star，也欢迎把它分享给同样在认真生活的打工人。
+
+## 赞赏支持
+
+「赚了么」会持续保持免费、开源和本地优先。如果这个项目对你有帮助，可以通过爱发电支持后续开发与维护：
+
+<p align="center">
+  <a href="https://ifdian.net/a/hanhanha"><strong>在爱发电支持「赚了么」</strong></a>
+</p>
+
+赞赏完全自愿，不会影响任何功能的使用与获取。
 
 ## 开源许可
 
