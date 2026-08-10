@@ -1,0 +1,6 @@
+# Copy this file to key.properties on the build machine only.
+# Never commit the real file or keystore.
+storePassword=LOCAL_SECRET
+keyPassword=LOCAL_SECRET
+keyAlias=release
+storeFile=C:\\secure\\zhuanleme-release.jks
