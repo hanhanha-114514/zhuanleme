@@ -1,0 +1,38 @@
+<svg width="1440" height="520" viewBox="0 0 1440 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="20" x2="1380" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#092E29"/>
+      <stop offset="0.48" stop-color="#0B111B"/>
+      <stop offset="1" stop-color="#152B48"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6DE4B3"/>
+      <stop offset="1" stop-color="#71BFFF"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="520" rx="36" fill="url(#bg)"/>
+  <circle cx="130" cy="105" r="120" fill="#39D995" fill-opacity="0.18" filter="url(#blur)"/>
+  <circle cx="1260" cy="430" r="170" fill="#4F9DFF" fill-opacity="0.22" filter="url(#blur)"/>
+  <rect x="76" y="70" width="104" height="104" rx="30" fill="url(#mint)"/>
+  <path d="M103 135L124 114L141 131L162 104M150 104H162V116" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="248" fill="white" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="72" font-weight="800">赚了么</text>
+  <text x="78" y="302" fill="#C9D6D2" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28">让每一秒努力，都看得见</text>
+  <rect x="78" y="350" width="162" height="48" rx="24" fill="#91E3B2" fill-opacity="0.14" stroke="#91E3B2" stroke-opacity="0.35"/>
+  <text x="159" y="382" text-anchor="middle" fill="#9CE7BA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">完全离线</text>
+  <rect x="254" y="350" width="194" height="48" rx="24" fill="#71BFFF" fill-opacity="0.12" stroke="#71BFFF" stroke-opacity="0.32"/>
+  <text x="351" y="382" text-anchor="middle" fill="#8CCBFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700">Windows · Android</text>
+  <rect x="790" y="58" width="566" height="402" rx="38" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.16"/>
+  <rect x="820" y="88" width="506" height="342" rx="28" fill="#151C26" fill-opacity="0.84"/>
+  <text x="852" y="130" fill="#AAB9B5" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">今天 · 工作中</text>
+  <text x="852" y="182" fill="#D8E1DE" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22">你已经赚</text>
+  <text x="852" y="270" fill="#98E2B5" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="70" font-weight="800">¥ 356.28</text>
+  <text x="852" y="320" fill="#8FA09B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="17">今日工作进度</text>
+  <text x="1294" y="320" text-anchor="end" fill="#98E2B5" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">68%</text>
+  <rect x="852" y="340" width="442" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.1"/>
+  <rect x="852" y="340" width="301" height="9" rx="4.5" fill="url(#mint)"/>
+  <text x="852" y="395" fill="#8FA09B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="17">距离下班</text>
+  <text x="1294" y="397" text-anchor="end" fill="white" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">02:35:28</text>
+</svg>
