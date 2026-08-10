@@ -1,0 +1,49 @@
+<svg width="1440" height="700" viewBox="0 0 1440 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#102A28"/>
+      <stop offset="1" stop-color="#121A28"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75E0AE"/><stop offset="1" stop-color="#72BFFF"/></linearGradient>
+  </defs>
+  <rect width="1440" height="700" rx="34" fill="#0C111A"/>
+  <text x="720" y="78" text-anchor="middle" fill="white" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="36" font-weight="800">一眼看清今天，也看见整个月</text>
+  <text x="720" y="118" text-anchor="middle" fill="#93A49F" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="19">实时工资 · 下班倒计时 · 工作日历 · 收入统计 · 本地备份</text>
+  <rect x="64" y="166" width="408" height="450" rx="30" fill="url(#panel)" stroke="white" stroke-opacity="0.12"/>
+  <circle cx="118" cy="222" r="26" fill="#70DEA9" fill-opacity="0.16"/>
+  <text x="118" y="231" text-anchor="middle" fill="#8DE5B5" font-family="Segoe UI Symbol, sans-serif" font-size="25">¥</text>
+  <text x="158" y="218" fill="white" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" font-weight="700">实时赚钱</text>
+  <text x="158" y="248" fill="#91A29D" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">时间流逝，数字实时增长</text>
+  <text x="98" y="330" fill="#95A5A0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">今日已赚</text>
+  <text x="98" y="405" fill="#91E2B1" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="56" font-weight="800">¥ 356.28</text>
+  <rect x="98" y="450" width="340" height="8" rx="4" fill="white" fill-opacity="0.1"/>
+  <rect x="98" y="450" width="231" height="8" rx="4" fill="url(#accent)"/>
+  <text x="98" y="500" fill="#95A5A0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">距离下班</text>
+  <text x="438" y="504" text-anchor="end" fill="white" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700">02:35:28</text>
+  <rect x="516" y="166" width="408" height="450" rx="30" fill="url(#panel)" stroke="white" stroke-opacity="0.12"/>
+  <circle cx="570" cy="222" r="26" fill="#72BFFF" fill-opacity="0.15"/>
+  <text x="570" y="231" text-anchor="middle" fill="#86CAFF" font-family="Segoe UI Symbol, sans-serif" font-size="22">▦</text>
+  <text x="610" y="218" fill="white" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" font-weight="700">工作与休息</text>
+  <text x="610" y="248" fill="#91A29D" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">适配不同工作制度与日历</text>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">
+    <rect x="550" y="300" width="156" height="55" rx="16" fill="#73DDAA" fill-opacity="0.12"/><text x="628" y="334" text-anchor="middle" fill="#94E5B7">双休</text>
+    <rect x="734" y="300" width="156" height="55" rx="16" fill="#72BFFF" fill-opacity="0.1"/><text x="812" y="334" text-anchor="middle" fill="#8ACBFF">大小周</text>
+    <rect x="550" y="376" width="156" height="55" rx="16" fill="white" fill-opacity="0.06"/><text x="628" y="410" text-anchor="middle" fill="#D4DDDA">自定义月休</text>
+    <rect x="734" y="376" width="156" height="55" rx="16" fill="white" fill-opacity="0.06"/><text x="812" y="410" text-anchor="middle" fill="#D4DDDA">午休时间</text>
+  </g>
+  <text x="550" y="494" fill="#95A5A0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">剩余工作日</text>
+  <text x="890" y="496" text-anchor="end" fill="white" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" font-weight="700">8 天</text>
+  <text x="550" y="546" fill="#95A5A0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">剩余休息日</text>
+  <text x="890" y="548" text-anchor="end" fill="#91E2B1" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" font-weight="700">5 天</text>
+  <rect x="968" y="166" width="408" height="450" rx="30" fill="url(#panel)" stroke="white" stroke-opacity="0.12"/>
+  <circle cx="1022" cy="222" r="26" fill="#B38CFF" fill-opacity="0.15"/>
+  <text x="1022" y="231" text-anchor="middle" fill="#C1A4FF" font-family="Segoe UI Symbol, sans-serif" font-size="21">⌁</text>
+  <text x="1062" y="218" fill="white" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" font-weight="700">隐私与迁移</text>
+  <text x="1062" y="248" fill="#91A29D" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">无需登录，数据属于你自己</text>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+    <text x="1012" y="326" fill="#91E2B1" font-size="21" font-weight="700">01</text><text x="1062" y="326" fill="white" font-size="19">完全离线运行</text>
+    <text x="1012" y="393" fill="#86CAFF" font-size="21" font-weight="700">02</text><text x="1062" y="393" fill="white" font-size="19">SQLite 本地存储</text>
+    <text x="1012" y="460" fill="#C1A4FF" font-size="21" font-weight="700">03</text><text x="1062" y="460" fill="white" font-size="19">密码加密备份</text>
+    <text x="1012" y="527" fill="#F5C77B" font-size="21" font-weight="700">04</text><text x="1062" y="527" fill="white" font-size="19">Windows / Android 通用</text>
+  </g>
+</svg>

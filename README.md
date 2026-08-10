@@ -1,10 +1,29 @@
-# 赚了么
+<p align="center">
+  <img src="docs/images/hero.svg" alt="赚了么：让每一秒努力，都看得见" width="100%" />
+</p>
 
-> 把抽象的月薪，变成今天正在增长的数字。
+<p align="center">
+  <a href="https://github.com/hanhanha-114514/zhuanleme/releases/latest"><img src="https://img.shields.io/github/v/release/hanhanha-114514/zhuanleme?style=flat-square&color=24c77a" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/Windows-支持-4f9dff?style=flat-square" alt="Windows supported" />
+  <img src="https://img.shields.io/badge/Android-支持-6ddeae?style=flat-square" alt="Android supported" />
+  <img src="https://img.shields.io/badge/离线运行-无需登录-8b9b96?style=flat-square" alt="Offline first" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-white?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <strong>把抽象的月薪，变成今天正在增长的数字。</strong><br />
+  <a href="https://github.com/hanhanha-114514/zhuanleme/releases/latest">下载最新版</a>
+  · <a href="#为什么做这个项目">开发初衷</a>
+  · <a href="#本地开发">参与开发</a>
+</p>
 
 「赚了么」是一款面向打工人的离线工资实时计算工具。它会根据月薪、工作制度、上下班时间和午休时间，实时展示今天已经赚了多少钱、距离下班还有多久，以及本月累计收入和剩余休息日。
 
 项目使用 Flutter 与 Dart 开发，目前优先支持 Windows 和 Android。应用无需注册账号，核心数据保存在本地，可离线运行。
+
+<p align="center">
+  <img src="docs/images/product-overview.svg" alt="赚了么功能概览" width="100%" />
+</p>
 
 ## 为什么做这个项目
 
