@@ -7,7 +7,7 @@ import '../widgets/glass.dart';
 
 /// A deliberately dense desktop companion strip.
 ///
-/// The native Windows window is fixed at 300x96 logical pixels, so the page
+/// The native Windows window is fixed at 300x112 logical pixels, so the page
 /// avoids dashboard-style sections and keeps every essential value in one row.
 class WidgetModePage extends StatelessWidget {
   const WidgetModePage({super.key});
@@ -77,6 +77,8 @@ class WidgetModePage extends StatelessWidget {
                             ],
                           ),
                         ),
+                        const SizedBox(height: 4),
+                        _CompactProgress(progress: snapshot.progress),
                       ],
                     ),
                   ),
@@ -86,6 +88,51 @@ class WidgetModePage extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+class _CompactProgress extends StatelessWidget {
+  const _CompactProgress({required this.progress});
+
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final value = progress.clamp(0.0, 1.0);
+    return Row(
+      children: [
+        Text(
+          '今日进度',
+          style: TextStyle(
+            fontSize: 8,
+            height: 1,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(
+              value: value,
+              minHeight: 3,
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.1),
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        SizedBox(
+          width: 26,
+          child: Text(
+            '${(value * 100).round()}%',
+            textAlign: TextAlign.right,
+            style: const TextStyle(fontSize: 8, fontWeight: FontWeight.w800),
+          ),
+        ),
+      ],
     );
   }
 }

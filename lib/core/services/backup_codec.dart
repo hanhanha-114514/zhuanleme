@@ -70,7 +70,15 @@ class BackupCodec {
     }
 
     try {
-      final decoded = jsonDecode(utf8.decode(encryptedBytes));
+      // Some Android document providers and Windows transfer tools prepend a
+      // UTF-8 BOM or trailing whitespace. Neither changes the encrypted
+      // envelope, but jsonDecode rejects the BOM unless it is removed first.
+      final envelopeText = utf8.decode(encryptedBytes).trim();
+      final decoded = jsonDecode(
+        envelopeText.startsWith('\uFEFF')
+            ? envelopeText.substring(1)
+            : envelopeText,
+      );
       if (decoded is! Map<String, dynamic> ||
           decoded['format'] != _format ||
           decoded['version'] != _version ||

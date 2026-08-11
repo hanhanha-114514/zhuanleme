@@ -72,7 +72,7 @@ class PlatformServices {
     _normalWindowWasMaximized = await windowManager.isMaximized();
     if (_normalWindowWasMaximized) await windowManager.unmaximize();
     _normalWindowBounds = await windowManager.getBounds();
-    const compactSize = Size(300, 96);
+    const compactSize = Size(300, 112);
     try {
       // Clear the full-window constraints before shrinking. `setMovable` is
       // intentionally not used here because it is unsupported on Windows and

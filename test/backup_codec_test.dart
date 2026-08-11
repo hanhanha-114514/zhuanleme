@@ -65,5 +65,22 @@ void main() {
 
       expect(first, isNot(equals(second)));
     });
+
+    test(
+      'accepts a transferred envelope with UTF-8 BOM and whitespace',
+      () async {
+        final codec = BackupCodec.forTesting(random: Random(21));
+        final encrypted = await codec.encrypt(
+          '{"platform":"android"}',
+          '跨端密码123',
+        );
+        final transferred = <int>[0xEF, 0xBB, 0xBF, ...encrypted, 0x0D, 0x0A];
+
+        expect(
+          await codec.decrypt(transferred, '跨端密码123'),
+          '{"platform":"android"}',
+        );
+      },
+    );
   });
 }
