@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../app_controller.dart';
 import '../../core/services/platform_services.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/earnings_engine.dart';
+import '../../domain/income_equivalence.dart';
 import '../widgets/glass.dart';
 
 class TodayPage extends StatelessWidget {
@@ -26,7 +29,12 @@ class TodayPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Header(snapshot: snapshot),
+                    _Header(
+                      snapshot: snapshot,
+                      onCompactWindow: Platform.isWindows
+                          ? controller.enterCompactWindow
+                          : null,
+                    ),
                     const SizedBox(height: 24),
                     _IncomeHero(snapshot: snapshot),
                     const SizedBox(height: 16),
@@ -84,8 +92,9 @@ class TodayPage extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.snapshot});
+  const _Header({required this.snapshot, this.onCompactWindow});
   final DayEarningsSnapshot snapshot;
+  final VoidCallback? onCompactWindow;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -109,6 +118,14 @@ class _Header extends StatelessWidget {
           ],
         ),
       ),
+      if (onCompactWindow != null) ...[
+        IconButton.filledTonal(
+          tooltip: '切换到桌面小窗',
+          onPressed: onCompactWindow,
+          icon: const Icon(Icons.picture_in_picture_alt_rounded),
+        ),
+        const SizedBox(width: 10),
+      ],
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
@@ -159,20 +176,30 @@ class _IncomeHero extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(
-            formatMoney(snapshot.todayEarnedCents),
-            style: TextStyle(
-              fontSize: 64,
-              height: 1,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -3,
-              color: Theme.of(context).colorScheme.primary,
-              fontFeatures: [FontFeature.tabularFigures()],
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 14,
+          runSpacing: 10,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                formatMoney(snapshot.todayEarnedCents),
+                style: TextStyle(
+                  fontSize: 64,
+                  height: 1,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -3,
+                  color: Theme.of(context).colorScheme.primary,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
+              ),
             ),
-          ),
+            _EquivalenceChip(
+              label: incomeEquivalence(snapshot.todayEarnedCents),
+            ),
+          ],
         ),
         const SizedBox(height: 26),
         Row(
@@ -229,6 +256,32 @@ class _IncomeHero extends StatelessWidget {
           ),
         ),
       ],
+    ),
+  );
+}
+
+class _EquivalenceChip extends StatelessWidget {
+  const _EquivalenceChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(999),
+      border: Border.all(
+        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.18),
+      ),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        color: Theme.of(context).colorScheme.primary,
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      ),
     ),
   );
 }

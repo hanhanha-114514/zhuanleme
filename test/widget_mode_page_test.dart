@@ -12,7 +12,7 @@ void main() {
   testWidgets('dragging the compact card starts a native window drag', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(300, 96);
+    tester.view.physicalSize = const Size(300, 112);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);

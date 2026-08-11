@@ -335,7 +335,9 @@ class SettingsPage extends StatelessWidget {
         dialogTitle: '选择赚了么加密备份',
         type: FileType.custom,
         allowedExtensions: const [BackupCodec.fileExtension],
-        withReadStream: true,
+        // Small backups are loaded as bytes so Android content URIs and
+        // Windows file paths use the exact same import path.
+        withData: true,
         lockParentWindow: true,
       );
       if (selection == null || !context.mounted) return;

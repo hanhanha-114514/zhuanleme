@@ -6,6 +6,12 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = [System.IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+$pubspec = Get-Content -LiteralPath (Join-Path $projectRoot 'pubspec.yaml') -Raw
+$versionMatch = [regex]::Match($pubspec, '(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+)(?:\+[0-9]+)?\s*$')
+if (-not $versionMatch.Success) {
+    throw 'Unable to read the package version from pubspec.yaml.'
+}
+$packageVersion = $versionMatch.Groups[1].Value
 $flutterCandidates = @()
 if ($FlutterSdk) {
     $flutterCandidates += Join-Path $FlutterSdk 'bin\flutter.bat'
@@ -100,11 +106,11 @@ try {
     & $iscc (Join-Path $projectRoot 'installer\zhuanleme.iss')
     if ($LASTEXITCODE -ne 0) { throw 'Windows installer compilation failed.' }
 
-    $installer = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'dist\windows') -Filter '*-Setup-1.0.0.exe' |
+    $installer = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'dist\windows') -Filter "*-Setup-$packageVersion.exe" |
         Sort-Object LastWriteTime -Descending |
         Select-Object -First 1
     if (-not $installer) {
-        throw 'Installer output matching version 1.0.0 was not found.'
+        throw "Installer output matching version $packageVersion was not found."
     }
     $hash = Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256
     Write-Output "Installer: $($installer.FullName)"
