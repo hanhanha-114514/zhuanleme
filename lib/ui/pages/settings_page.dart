@@ -10,9 +10,11 @@ import 'package:home_widget/home_widget.dart';
 
 import '../../app_controller.dart';
 import '../../core/services/backup_codec.dart';
+import '../../core/services/app_logger.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models.dart';
 import 'fullscreen_page.dart';
+import 'log_viewer_page.dart';
 import '../widgets/glass.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -240,6 +242,17 @@ class SettingsPage extends StatelessWidget {
                       trailing: const Icon(Icons.file_download_outlined),
                       onTap: () => _importEncryptedBackup(context, controller),
                     ),
+                    ListTile(
+                      leading: const _SettingIcon(Icons.article_outlined),
+                      title: const Text('查看诊断日志'),
+                      subtitle: const Text('本地保存 · 自动脱敏 · 可复制'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const LogViewerPage(),
+                        ),
+                      ),
+                    ),
                     const ListTile(
                       leading: _SettingIcon(Icons.verified_user_outlined),
                       title: Text('无需登录 · 完全离线'),
@@ -275,20 +288,69 @@ class SettingsPage extends StatelessWidget {
           qualifiedAndroidName: 'com.zhuanleme.zhuanleme.SalaryWidgetProvider',
         );
         if (!context.mounted) return;
-        _showMessage(
-          context,
-          dataReady
-              ? '已发送添加请求，请在桌面确认；若未弹出，请长按桌面手动添加“赚了么”'
-              : '已发送添加请求；数据暂未同步，打开应用后会自动刷新',
-        );
+        final isXiaomi = await controller.platformServices.isXiaomiDevice();
+        if (!context.mounted) return;
+        if (isXiaomi) {
+          await _showXiaomiWidgetGuide(context, controller);
+        } else {
+          _showMessage(
+            context,
+            dataReady
+                ? '已发送添加请求，请在桌面确认；若未弹出，请长按桌面手动添加“赚了么”'
+                : '已发送添加请求；数据暂未同步，打开应用后会自动刷新',
+          );
+        }
       } else {
-        _showMessage(context, '当前桌面不支持快捷添加，请长按桌面，从小组件列表添加“赚了么”');
+        final isXiaomi = await controller.platformServices.isXiaomiDevice();
+        if (!context.mounted) return;
+        if (isXiaomi) {
+          await _showXiaomiWidgetGuide(context, controller);
+        } else {
+          _showMessage(context, '当前桌面不支持快捷添加，请长按桌面，从小组件列表添加“赚了么”');
+        }
       }
     } on PlatformException {
       if (context.mounted) {
         _showMessage(context, '快捷添加未被桌面接受，请长按桌面，从小组件列表手动添加“赚了么”');
       }
     }
+  }
+
+  Future<void> _showXiaomiWidgetGuide(
+    BuildContext context,
+    AppController controller,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('在小米桌面添加', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              const Text('小米桌面可能不会响应应用发出的快捷添加请求，请按下面步骤操作：'),
+              const SizedBox(height: 16),
+              const _WidgetGuideStep(number: '1', text: '返回桌面，双指捏合进入桌面编辑'),
+              const _WidgetGuideStep(number: '2', text: '选择“小部件”，再进入“安卓小部件”'),
+              const _WidgetGuideStep(number: '3', text: '找到“赚了么”，长按或拖到桌面'),
+              const SizedBox(height: 18),
+              FilledButton.icon(
+                onPressed: () async {
+                  Navigator.pop(sheetContext);
+                  await controller.platformServices.openAndroidHomeScreen();
+                },
+                icon: const Icon(Icons.home_outlined),
+                label: const Text('返回桌面添加'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _exportEncryptedBackup(
@@ -322,6 +384,7 @@ class SettingsPage extends StatelessWidget {
         _showMessage(context, '加密备份已保存，请妥善保管密码');
       }
     } catch (error) {
+      AppLogger.instance.warning('Backup export failed: $error');
       if (context.mounted) _showMessage(context, _backupErrorMessage(error));
     }
   }
@@ -363,6 +426,7 @@ class SettingsPage extends StatelessWidget {
         _showMessage(context, '导入完成，工资、日历和历史记录已恢复');
       }
     } catch (error) {
+      AppLogger.instance.warning('Backup import failed: $error');
       if (context.mounted) _showMessage(context, _backupErrorMessage(error));
     }
   }
@@ -792,6 +856,37 @@ class _Section extends StatelessWidget {
         child: Column(children: children),
       ),
     ],
+  );
+}
+
+class _WidgetGuideStep extends StatelessWidget {
+  const _WidgetGuideStep({required this.number, required this.text});
+
+  final String number;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [
+        Container(
+          width: 26,
+          height: 26,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primaryContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Text(
+            number,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: Text(text)),
+      ],
+    ),
   );
 }
 

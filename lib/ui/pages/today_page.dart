@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../app_controller.dart';
-import '../../core/services/platform_services.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/earnings_engine.dart';
 import '../../domain/income_equivalence.dart';
 import '../widgets/glass.dart';
+import '../widgets/salary_pet.dart';
 
 class TodayPage extends StatelessWidget {
   const TodayPage({super.key});
@@ -97,63 +97,61 @@ class _Header extends StatelessWidget {
   final VoidCallback? onCompactWindow;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              chineseDate(snapshot.now),
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
+  Widget build(BuildContext context) {
+    final mood = salaryPetMood(snapshot);
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                chineseDate(snapshot.now),
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-            const SizedBox(height: 5),
-            const Text(
-              '今天，也在稳稳变富',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-            ),
-          ],
+              const SizedBox(height: 5),
+              const Text(
+                '今天，也在稳稳变富',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
         ),
-      ),
-      if (onCompactWindow != null) ...[
-        IconButton.filledTonal(
-          tooltip: '切换到桌面小窗',
-          onPressed: onCompactWindow,
-          icon: const Icon(Icons.picture_in_picture_alt_rounded),
-        ),
-        const SizedBox(width: 10),
-      ],
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-        decoration: BoxDecoration(
-          color: AppColors.mint.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: AppColors.mint.withValues(alpha: 0.3)),
-        ),
-        child: Row(
+        if (onCompactWindow != null) ...[
+          IconButton.filledTonal(
+            tooltip: '切换到桌面小窗',
+            onPressed: onCompactWindow,
+            icon: const Icon(Icons.picture_in_picture_alt_rounded),
+          ),
+          const SizedBox(width: 10),
+        ],
+        Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            SalaryPet(mood: mood, size: 42),
+            const SizedBox(width: 4),
             Container(
-              width: 7,
-              height: 7,
-              decoration: const BoxDecoration(
-                color: AppColors.mintStrong,
-                shape: BoxShape.circle,
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+              decoration: BoxDecoration(
+                color: AppColors.mint.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: AppColors.mint.withValues(alpha: 0.3),
+                ),
               ),
-            ),
-            const SizedBox(width: 7),
-            Text(
-              workStatusLabel(snapshot.status),
-              style: const TextStyle(fontWeight: FontWeight.w700),
+              child: Text(
+                salaryPetLabel(mood),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
             ),
           ],
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class _IncomeHero extends StatelessWidget {

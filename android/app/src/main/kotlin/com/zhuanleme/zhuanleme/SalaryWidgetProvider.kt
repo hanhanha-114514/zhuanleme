@@ -30,6 +30,12 @@ class SalaryWidgetProvider : HomeWidgetProvider() {
                 val statusCode = widgetData.getString("work_status_code", null) ?: ""
                 val dateLabel = widgetData.getString("date_label", null) ?: "打开应用同步"
                 val progress = widgetData.getInt("today_progress", 0).coerceIn(0, 100)
+                val endEpoch = widgetData.getLong("work_end_epoch", 0L)
+                val remaining = endEpoch - System.currentTimeMillis()
+                val petMood = widgetData.getString("pet_mood", null) ?: when {
+                    statusCode == "working" && remaining in 1..300_000L -> "almostDone"
+                    else -> statusCode
+                }
                 setTextViewText(R.id.widget_income, income)
                 setTextViewText(R.id.widget_month_income, monthIncome)
                 setTextViewText(R.id.widget_status, status)
@@ -47,9 +53,18 @@ class SalaryWidgetProvider : HomeWidgetProvider() {
                     widgetData.getString("remaining_rest_days", null) ?: "0天",
                 )
                 setProgressBar(R.id.widget_progress, 100, progress, false)
+                setImageViewResource(
+                    R.id.widget_pet,
+                    when (petMood) {
+                        "beforeWork" -> R.drawable.widget_pet_before_work
+                        "almostDone" -> R.drawable.widget_pet_almost_done
+                        "breakTime" -> R.drawable.widget_pet_break_time
+                        "afterWork" -> R.drawable.widget_pet_after_work
+                        "restDay" -> R.drawable.widget_pet_rest_day
+                        else -> R.drawable.widget_pet_working
+                    },
+                )
 
-                val endEpoch = widgetData.getLong("work_end_epoch", 0L)
-                val remaining = endEpoch - System.currentTimeMillis()
                 if (remaining > 0L && statusCode != "restDay" && statusCode != "afterWork") {
                     setViewVisibility(R.id.widget_countdown, View.VISIBLE)
                     setViewVisibility(R.id.widget_done, View.GONE)
