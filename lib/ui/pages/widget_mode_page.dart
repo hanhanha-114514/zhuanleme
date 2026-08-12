@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app_controller.dart';
-import '../../core/services/platform_services.dart';
 import '../../core/theme/app_theme.dart';
 import '../widgets/glass.dart';
+import '../widgets/salary_pet.dart';
 
 /// A deliberately dense desktop companion strip.
 ///
@@ -22,6 +22,7 @@ class WidgetModePage extends StatelessWidget {
           valueListenable: controller.clock,
           builder: (context, _, _) {
             final snapshot = controller.currentSnapshot!;
+            final mood = salaryPetMood(snapshot);
             return Padding(
               padding: const EdgeInsets.all(5),
               child: MouseRegion(
@@ -38,7 +39,7 @@ class WidgetModePage extends StatelessWidget {
                     child: Column(
                       children: [
                         _CompactHeader(
-                          status: workStatusLabel(snapshot.status),
+                          mood: mood,
                           onRestore: controller.leaveCompactWindow,
                           onClose: controller.platformServices.closeWindow,
                         ),
@@ -139,32 +140,28 @@ class _CompactProgress extends StatelessWidget {
 
 class _CompactHeader extends StatelessWidget {
   const _CompactHeader({
-    required this.status,
+    required this.mood,
     required this.onRestore,
     required this.onClose,
   });
 
-  final String status;
+  final SalaryPetMood mood;
   final VoidCallback onRestore;
   final VoidCallback onClose;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 23,
+    height: 32,
     child: Row(
       children: [
-        Icon(
-          Icons.drag_handle_rounded,
-          size: 13,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
+        SalaryPet(mood: mood, size: 30),
         const SizedBox(width: 4),
         const Text(
           '赚了么',
           style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
         ),
         const SizedBox(width: 6),
-        _StatusPill(label: status),
+        _StatusPill(label: salaryPetLabel(mood)),
         const Spacer(),
         _CompactWindowButton(
           tooltip: '恢复完整窗口',
@@ -306,7 +303,7 @@ class _CompactWindowButton extends StatelessWidget {
       tooltip: tooltip,
       padding: EdgeInsets.zero,
       visualDensity: VisualDensity.compact,
-      constraints: const BoxConstraints.tightFor(width: 24, height: 23),
+      constraints: const BoxConstraints.tightFor(width: 24, height: 32),
       iconSize: 13,
       onPressed: onPressed,
       icon: Icon(icon),

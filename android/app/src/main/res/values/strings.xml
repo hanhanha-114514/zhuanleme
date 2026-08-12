@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">赚了么</string>
     <string name="widget_description">今日收入、工作进度、下班倒计时与本月概览</string>
+    <string name="widget_pet_description">月薪喵状态表情</string>
 </resources>

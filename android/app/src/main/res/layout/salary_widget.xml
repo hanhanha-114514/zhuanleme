@@ -55,31 +55,53 @@
             android:textSize="11sp" />
     </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
-        android:includeFontPadding="false"
-        android:text="今日已赚"
-        android:textColor="#9AA4B2"
-        android:textSize="12sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="3dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/widget_income"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="1dp"
-        android:fontFamily="sans-serif-medium"
-        android:includeFontPadding="false"
-        android:text="¥356.88"
-        android:textColor="#62E6A7"
-        android:textSize="29sp"
-        android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="今日已赚"
+                android:textColor="#9AA4B2"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/widget_income"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:text="¥356.88"
+                android:textColor="#62E6A7"
+                android:textSize="29sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/widget_pet"
+            android:layout_width="66dp"
+            android:layout_height="72dp"
+            android:contentDescription="@string/widget_pet_description"
+            android:scaleType="fitCenter"
+            android:src="@drawable/widget_pet_working" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="1dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -152,12 +174,16 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <View
+    <!-- RemoteViews cannot inflate a plain android.view.View in every launcher.
+         Keep the divider as a supported TextView so Xiaomi and other hosts can
+         safely inflate the widget in their own process. -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="7dp"
         android:layout_marginBottom="6dp"
-        android:background="#1FFFFFFF" />
+        android:background="#1FFFFFFF"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:layout_width="match_parent"

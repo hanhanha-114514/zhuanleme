@@ -138,18 +138,20 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> setNotificationsEnabled(bool enabled) async {
-    preferences = preferences.copyWith(notificationsEnabled: enabled);
-    await repository.savePreferences(preferences);
-    notifyListeners();
     final value = profile;
     if (value == null) return;
-    await platformServices.configureNotifications(
+    final configured = await platformServices.configureNotifications(
       enabled: enabled,
       profile: value,
       engine: engine,
       overrides: overrides,
       requestPermission: enabled,
     );
+    preferences = preferences.copyWith(
+      notificationsEnabled: enabled && configured,
+    );
+    await repository.savePreferences(preferences);
+    notifyListeners();
   }
 
   void selectTab(int index) {

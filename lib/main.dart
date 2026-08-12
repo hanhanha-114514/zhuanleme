@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
@@ -6,16 +8,32 @@ import 'app.dart';
 import 'app_controller.dart';
 import 'data/app_database.dart';
 import 'core/services/platform_services.dart';
+import 'core/services/app_logger.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    await AppLogger.instance.initialize();
+  } catch (_) {
+    // Logging is diagnostic only and must never block the first frame.
+  }
+  final consoleDebugPrint = debugPrint;
+  debugPrint = (message, {wrapWidth}) {
+    consoleDebugPrint(message, wrapWidth: wrapWidth);
+    if (message != null) AppLogger.instance.info(message);
+  };
+  AppLogger.instance.info('Application started on ${Platform.operatingSystem}');
 
   FlutterError.onError = (details) {
     FlutterError.presentError(details);
-    debugPrint('Flutter error: ${details.exceptionAsString()}');
+    AppLogger.instance.error(
+      'Flutter error: ${details.exceptionAsString()}',
+      details.stack,
+    );
   };
   PlatformDispatcher.instance.onError = (error, stack) {
-    debugPrint('Uncaught platform error: $error\n$stack');
+    AppLogger.instance.error('Uncaught platform error: $error', stack);
     return true;
   };
 

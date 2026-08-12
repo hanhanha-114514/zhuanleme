@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:screen_retriever/screen_retriever.dart';
@@ -13,6 +14,7 @@ import '../../domain/earnings_engine.dart';
 import '../../domain/models.dart';
 
 class PlatformServices {
+  static const _platformChannel = MethodChannel('zhuanleme/platform');
   bool _compactWindow = false;
   bool _windowReady = false;
   Rect? _normalWindowBounds;
@@ -168,6 +170,10 @@ class PlatformServices {
         snapshot.status.name,
       ),
       HomeWidget.saveWidgetData<String>(
+        'pet_mood',
+        _widgetPetMoodCode(snapshot),
+      ),
+      HomeWidget.saveWidgetData<String>(
         'date_label',
         '${snapshot.now.month}月${snapshot.now.day}日',
       ),
@@ -195,23 +201,36 @@ class PlatformServices {
     );
   }
 
-  Future<void> configureNotifications({
+  Future<bool> configureNotifications({
     required bool enabled,
     required SalaryProfile profile,
     required EarningsEngine engine,
     required Map<String, bool> overrides,
     bool requestPermission = false,
   }) async {
-    if (!_notificationsReady) return;
+    if (!_notificationsReady) return false;
     await _notifications.cancelAll();
-    if (!enabled) return;
+    if (!enabled) return true;
 
+    var exactAlarmsGranted = true;
     if (Platform.isAndroid && requestPermission) {
-      await _notifications
+      final android = _notifications
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.requestNotificationsPermission();
+          >();
+      final notificationsGranted =
+          await android?.requestNotificationsPermission() ?? false;
+      if (!notificationsGranted) return false;
+      exactAlarmsGranted =
+          await android?.requestExactAlarmsPermission() ?? false;
+    } else if (Platform.isAndroid) {
+      exactAlarmsGranted =
+          await _notifications
+              .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin
+              >()
+              ?.canScheduleExactNotifications() ??
+          false;
     }
 
     const details = NotificationDetails(
@@ -230,32 +249,45 @@ class PlatformServices {
       final workDay = engine.isWorkDay(date, profile, overrides);
       if (workDay) {
         await _scheduleIfFuture(
-          id: 1000 + offset * 3,
+          id: 1000 + offset * 4,
           date: date,
           time: profile.workStart,
           title: '今天开始搬砖啦',
           body: '打开赚了么，看看今天的收入开始增长。',
           details: details,
+          exact: exactAlarmsGranted,
         );
         await _scheduleIfFuture(
-          id: 1001 + offset * 3,
+          id: 1001 + offset * 4,
+          date: date,
+          time: ClockTime(profile.workEnd.minutesSinceMidnight - 5),
+          title: '还有 5 分钟下班',
+          body: '收个尾吧，今天的努力马上到账。',
+          details: details,
+          exact: exactAlarmsGranted,
+        );
+        await _scheduleIfFuture(
+          id: 1002 + offset * 4,
           date: date,
           time: profile.workEnd,
           title: '今天赚够啦',
           body: '下班时间到了，辛苦了。',
           details: details,
+          exact: exactAlarmsGranted,
         );
       } else {
         await _scheduleIfFuture(
-          id: 1002 + offset * 3,
+          id: 1003 + offset * 4,
           date: date,
           time: const ClockTime(9 * 60),
           title: '今天休息',
           body: '不赚钱也快乐，好好享受休息日。',
           details: details,
+          exact: exactAlarmsGranted,
         );
       }
     }
+    return true;
   }
 
   Future<void> initializeNotifications() async {
@@ -285,6 +317,7 @@ class PlatformServices {
     required String title,
     required String body,
     required NotificationDetails details,
+    required bool exact,
   }) async {
     final scheduled = tz.TZDateTime(
       tz.local,
@@ -301,8 +334,25 @@ class PlatformServices {
       body: body,
       scheduledDate: scheduled,
       notificationDetails: details,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: exact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
     );
+  }
+
+  Future<bool> isXiaomiDevice() async {
+    if (!Platform.isAndroid) return false;
+    try {
+      return await _platformChannel.invokeMethod<bool>('isXiaomiDevice') ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> openAndroidHomeScreen() async {
+    if (!Platform.isAndroid) return;
+    await _platformChannel.invokeMethod<void>('openHomeScreen');
   }
 }
 
@@ -313,3 +363,12 @@ String workStatusLabel(WorkStatus status) => switch (status) {
   WorkStatus.breakTime => '午休中',
   WorkStatus.afterWork => '已下班',
 };
+
+String _widgetPetMoodCode(DayEarningsSnapshot snapshot) {
+  if (snapshot.status == WorkStatus.working &&
+      snapshot.secondsUntilWorkEnd > 0 &&
+      snapshot.secondsUntilWorkEnd <= const Duration(minutes: 5).inSeconds) {
+    return 'almostDone';
+  }
+  return snapshot.status.name;
+}

@@ -1,5 +1,5 @@
 #define MyAppName "赚了么"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.2"
 #define MyAppPublisher "ZhuanLeMe"
 #define MyAppExeName "zhuanleme.exe"
 
