@@ -217,8 +217,8 @@ class SettingsPage extends StatelessWidget {
                     if (Platform.isAndroid)
                       ListTile(
                         leading: const _SettingIcon(Icons.widgets_outlined),
-                        title: const Text('添加桌面小组件'),
-                        subtitle: const Text('不包含锁屏功能'),
+                        title: const Text('添加 2×2 桌面小组件'),
+                        subtitle: const Text('紧凑显示收入、月薪喵、进度与倒计时'),
                         trailing: const Icon(Icons.add_rounded),
                         onTap: () => _pinAndroidWidget(context, controller),
                       ),
@@ -285,7 +285,8 @@ class SettingsPage extends StatelessWidget {
       if (!context.mounted) return;
       if (supported == true) {
         await HomeWidget.requestPinWidget(
-          qualifiedAndroidName: 'com.zhuanleme.zhuanleme.SalaryWidgetProvider',
+          qualifiedAndroidName:
+              'com.zhuanleme.zhuanleme.SalaryWidgetCompactProvider',
         );
         if (!context.mounted) return;
         final isXiaomi = await controller.platformServices.isXiaomiDevice();
@@ -296,7 +297,7 @@ class SettingsPage extends StatelessWidget {
           _showMessage(
             context,
             dataReady
-                ? '已发送添加请求，请在桌面确认；若未弹出，请长按桌面手动添加“赚了么”'
+                ? '已发送 2×2 添加请求，请在桌面确认；若未弹出，请长按桌面手动添加“赚了么 · 2×2”'
                 : '已发送添加请求；数据暂未同步，打开应用后会自动刷新',
           );
         }
@@ -306,12 +307,12 @@ class SettingsPage extends StatelessWidget {
         if (isXiaomi) {
           await _showXiaomiWidgetGuide(context, controller);
         } else {
-          _showMessage(context, '当前桌面不支持快捷添加，请长按桌面，从小组件列表添加“赚了么”');
+          _showMessage(context, '当前桌面不支持快捷添加，请长按桌面，从小组件列表添加“赚了么 · 2×2”');
         }
       }
     } on PlatformException {
       if (context.mounted) {
-        _showMessage(context, '快捷添加未被桌面接受，请长按桌面，从小组件列表手动添加“赚了么”');
+        _showMessage(context, '快捷添加未被桌面接受，请长按桌面，从小组件列表手动添加“赚了么 · 2×2”');
       }
     }
   }
@@ -336,7 +337,10 @@ class SettingsPage extends StatelessWidget {
               const SizedBox(height: 16),
               const _WidgetGuideStep(number: '1', text: '返回桌面，双指捏合进入桌面编辑'),
               const _WidgetGuideStep(number: '2', text: '选择“小部件”，再进入“安卓小部件”'),
-              const _WidgetGuideStep(number: '3', text: '找到“赚了么”，长按或拖到桌面'),
+              const _WidgetGuideStep(
+                number: '3',
+                text: '找到“赚了么 · 2×2”，长按或拖到桌面',
+              ),
               const SizedBox(height: 18),
               FilledButton.icon(
                 onPressed: () async {

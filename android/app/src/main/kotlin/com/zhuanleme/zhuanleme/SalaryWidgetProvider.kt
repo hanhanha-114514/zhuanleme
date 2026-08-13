@@ -55,14 +55,7 @@ class SalaryWidgetProvider : HomeWidgetProvider() {
                 setProgressBar(R.id.widget_progress, 100, progress, false)
                 setImageViewResource(
                     R.id.widget_pet,
-                    when (petMood) {
-                        "beforeWork" -> R.drawable.widget_pet_before_work
-                        "almostDone" -> R.drawable.widget_pet_almost_done
-                        "breakTime" -> R.drawable.widget_pet_break_time
-                        "afterWork" -> R.drawable.widget_pet_after_work
-                        "restDay" -> R.drawable.widget_pet_rest_day
-                        else -> R.drawable.widget_pet_working
-                    },
+                    salaryPetDrawable(petMood),
                 )
 
                 if (remaining > 0L && statusCode != "restDay" && statusCode != "afterWork") {
@@ -91,4 +84,13 @@ class SalaryWidgetProvider : HomeWidgetProvider() {
             appWidgetManager.updateAppWidget(widgetId, views)
         }
     }
+}
+
+internal fun salaryPetDrawable(petMood: String): Int = when (petMood) {
+    "beforeWork" -> R.drawable.widget_pet_before_work
+    "almostDone" -> R.drawable.widget_pet_almost_done
+    "breakTime" -> R.drawable.widget_pet_break_time
+    "afterWork" -> R.drawable.widget_pet_after_work
+    "restDay" -> R.drawable.widget_pet_rest_day
+    else -> R.drawable.widget_pet_working
 }
