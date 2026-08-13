@@ -196,9 +196,30 @@ class PlatformServices {
         DateTime.now().millisecondsSinceEpoch,
       ),
     ]);
-    await HomeWidget.updateWidget(
-      qualifiedAndroidName: 'com.zhuanleme.zhuanleme.SalaryWidgetProvider',
-    );
+    await _updateAndroidWidgetProviders();
+  }
+
+  Future<void> _updateAndroidWidgetProviders() async {
+    const providers = [
+      'com.zhuanleme.zhuanleme.SalaryWidgetCompactProvider',
+      'com.zhuanleme.zhuanleme.SalaryWidgetProvider',
+    ];
+    Object? lastError;
+    StackTrace? lastStack;
+    var updatedProviders = 0;
+    for (final provider in providers) {
+      try {
+        await HomeWidget.updateWidget(qualifiedAndroidName: provider);
+        updatedProviders++;
+      } catch (error, stack) {
+        lastError = error;
+        lastStack = stack;
+        debugPrint('Android widget update failed for $provider: $error');
+      }
+    }
+    if (updatedProviders == 0 && lastError != null && lastStack != null) {
+      Error.throwWithStackTrace(lastError, lastStack);
+    }
   }
 
   Future<bool> configureNotifications({
